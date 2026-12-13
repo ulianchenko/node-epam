@@ -1,20 +1,29 @@
-/* eslint-disable no-shadow */
+import { Entity, PrimaryKey, Property } from '@mikro-orm/core';
 
+/* eslint-disable no-shadow */
 export enum UserRole {
   ADMIN = 'admin',
   USER = 'user',
 }
 
 export interface UserEntity {
-  id: string; // uuid
+  id: string;
   email: string;
   password: string;
-  role: UserRole,
+  role: UserRole;
 }
 
-// const user: UserEntity = {
-//   id: '7ed47722-4381-4d60-8619-7cc867e1f7ae',
-//   email: 'admin@admin.admin',
-//   password: '$2b$10$23Y3t/3ojY5/OMn5YMKtYec6fM1yE0POTNuWS3dmwOnbx.BL.pxgK', // raw value = admin
-//   role: UserRole.ADMIN,
-// };
+@Entity({ tableName: 'users' })
+export class User implements UserEntity {
+  @PrimaryKey({ type: 'uuid' })
+    id!: string;
+
+  @Property({ type: 'string', unique: true })
+    email!: string;
+
+  @Property({ type: 'string' })
+    password!: string;
+
+  @Property({ type: 'string' })
+    role!: UserRole;
+}

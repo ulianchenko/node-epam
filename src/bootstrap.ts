@@ -4,6 +4,7 @@ import { Socket } from 'net';
 import { Server } from 'http';
 import { requestLogger } from './middlewares/request-logger';
 import productsRouter from './routes/products.routes';
+import authRouter from './routes/auth.routes';
 import { initOrm } from './env/postgresql-connection';
 
 export const app = express();
@@ -11,6 +12,7 @@ export const app = express();
 app.use(bodyParser.json());
 app.use(requestLogger);
 app.use('/api/products', productsRouter);
+app.use('/api/auth', authRouter);
 
 // [Module 10] Graceful shutdown - closes active connections and the server
 export const shutdown = (server: Server, connections: Socket[], signal: string) => {};

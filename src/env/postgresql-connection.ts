@@ -1,6 +1,7 @@
 import { MikroORM, EntityManager, defineConfig } from '@mikro-orm/postgresql';
 import { Migrator } from '@mikro-orm/migrations';
 import { Product } from '../entities/product.entity';
+import { User } from '../entities/user.entity';
 
 export const DB_USER = 'postgres'; // local: 'node_gmp'
 export const DB_PASSWORD = 'postgres'; // local: 'password123'
@@ -11,7 +12,7 @@ export const DB_PORT = 5432;
 let ormInstance: MikroORM | null = null;
 
 export const ormConfig = defineConfig({
-  entities: [Product],
+  entities: [Product, User],
   dbName: DB_NAME,
   user: DB_USER,
   password: DB_PASSWORD,

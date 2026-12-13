@@ -1,5 +1,7 @@
 import { products } from './data/products';
+import { users } from './data/users';
 import { Product } from './entities/product.entity';
+import { User } from './entities/user.entity';
 import { closeOrm, getEm } from './env/postgresql-connection';
 
 export const seedProducts = async (): Promise<void> => {
@@ -14,8 +16,18 @@ export const seedProducts = async (): Promise<void> => {
         price: item.price,
       })),
     );
+
+    await Promise.all(
+      users.map((item) => em.upsert(User, {
+        id: item.id,
+        email: item.email,
+        password: item.password,
+        role: item.role,
+      })),
+    );
+
     await em.flush();
-    console.log('Products seeded successfully');
+    console.log('Products and users seeded successfully');
   } finally {
     await closeOrm();
   }
@@ -23,7 +35,7 @@ export const seedProducts = async (): Promise<void> => {
 
 if (require.main === module) {
   seedProducts().catch((err) => {
-    console.error('Failed to seed products:', err);
+    console.error('Failed to seed data:', err);
     process.exit(1);
   });
 }
